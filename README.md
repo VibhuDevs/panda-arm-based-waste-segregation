@@ -24,6 +24,26 @@ The configured sorting destinations are:
 | Orange | Wet | Green |
 | Banana | Wet | Green |
 
+## Simulation screenshots
+
+### Gazebo workcell
+
+The Panda arm, waste objects and the blue and green bins in the simulated workcell.
+
+![Gazebo workcell](docs/images/gazebo-workcell.png)
+
+### RViz detections
+
+The RViz view shows the robot and colored labels for detected waste.
+
+![RViz waste detection labels](docs/images/rviz-detections.png)
+
+### RGB-D perception visualization
+
+A closer view of the RViz markers and camera point cloud during perception.
+
+![RViz perception and point cloud](docs/images/rviz-perception.png)
+
 ## Setup
 
 Use Ubuntu with ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2, `ros_gz`, `gz_ros2_control`, `colcon` and `rosdep`. Install the Panda description package `moveit_resources_panda_description` as well.
