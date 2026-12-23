@@ -33,7 +33,7 @@ Clone into a ROS workspace, or use your existing checkout.
 ```bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
-git clone https://github.com/VibhuDevs/cobot-waste-segregation.git cobot_ros2
+git clone https://github.com/VibhuDevs/Panda-arm-based-waste-segregation.git cobot_ros2
 cd ~/ros2_ws/src/cobot_ros2/pick-place-robot
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
