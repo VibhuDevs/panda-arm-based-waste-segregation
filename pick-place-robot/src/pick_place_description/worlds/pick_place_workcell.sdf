@@ -1,0 +1,738 @@
+<sdf version='1.10'>
+  <world name='pick_place_workcell'>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin name='gz::sim::systems::PosePublisher' filename='gz-sim-pose-publisher-system'>
+      <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>20</update_frequency>
+    </plugin>
+    <scene>
+      <ambient>0.449999988 0.449999988 0.449999988 1</ambient>
+      <background>0.0799999982 0.100000001 0.140000001 1</background>
+      <shadows>true</shadows>
+      <grid>true</grid>
+    </scene>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 8</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 8</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.219999999 0.239999995 0.270000011 1</ambient>
+            <diffuse>0.280000001 0.300000012 0.340000004 1</diffuse>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='workbench'>
+      <static>true</static>
+      <pose>0.34999999999999998 0 0 0 0 0</pose>
+      <link name='top'>
+        <pose>0 0 0.75 0 0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1.3999999999999999 1.2 0.10000000000000001</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>1.3999999999999999 1.2 0.10000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.319999993 0.360000014 0.419999987 1</ambient>
+            <diffuse>0.419999987 0.460000008 0.519999981 1</diffuse>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='pedestal'>
+        <pose>-0.34999999999999998 0 0.38 0 0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>0.76000000000000001</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>0.76000000000000001</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.119999997 0.140000001 0.180000007 1</ambient>
+            <diffuse>0.180000007 0.200000003 0.25 1</diffuse>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='drop_bin'>
+      <static>true</static>
+      <pose>0.47999999999999998 -0.40000000000000002 0.82499999999999996 0 0 0</pose>
+      <link name='bin'>
+        <visual name='floor'>
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.23999999999999999 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0799999982 0.25 0.550000012 1</ambient>
+            <diffuse>0.100000001 0.349999994 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='floor_collision'>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.23999999999999999 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='left'>
+          <pose>0 0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0799999982 0.25 0.550000012 1</ambient>
+            <diffuse>0.100000001 0.349999994 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='left_collision'>
+          <pose>0 0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='right'>
+          <pose>0 -0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0799999982 0.25 0.550000012 1</ambient>
+            <diffuse>0.100000001 0.349999994 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='right_collision'>
+          <pose>0 -0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='back'>
+          <pose>0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0799999982 0.25 0.550000012 1</ambient>
+            <diffuse>0.100000001 0.349999994 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='back_collision'>
+          <pose>0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='front'>
+          <pose>-0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0799999982 0.25 0.550000012 1</ambient>
+            <diffuse>0.100000001 0.349999994 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='front_collision'>
+          <pose>-0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='drop_bin_2'>
+      <static>true</static>
+      <pose>0.47999999999999998 -0.10000000000000001 0.81999999999999995 0 0 0</pose>
+      <link name='bin'>
+        <visual name='floor'>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.23999999999999999 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0199999996 0.349999994 0.0500000007 1</ambient>
+            <diffuse>0.0500000007 0.75 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='floor_collision'>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.23999999999999999 0.029999999999999999</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='left'>
+          <pose>0 0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0199999996 0.349999994 0.0500000007 1</ambient>
+            <diffuse>0.0500000007 0.75 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='left_collision'>
+          <pose>0 0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='right'>
+          <pose>0 -0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0199999996 0.349999994 0.0500000007 1</ambient>
+            <diffuse>0.0500000007 0.75 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='right_collision'>
+          <pose>0 -0.115 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28000000000000003 0.02 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='back'>
+          <pose>0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0199999996 0.349999994 0.0500000007 1</ambient>
+            <diffuse>0.0500000007 0.75 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='back_collision'>
+          <pose>0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='front'>
+          <pose>-0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.0199999996 0.349999994 0.0500000007 1</ambient>
+            <diffuse>0.0500000007 0.75 0.100000001 1</diffuse>
+          </material>
+        </visual>
+        <collision name='front_collision'>
+          <pose>-0.13500000000000001 0 0.079999999999999998 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.23999999999999999 0.16</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>4</mu><mu2>4</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='orange'>
+      <static>false</static>
+      <pose>0.45922299938368055 0.2835731257635607 0.83499999019999449 0.4693393976499205 -1.6982552349882086e-08 -4.0601159872820892e-09</pose>
+      <link name='body'>
+        <inertial>
+          <mass>0.080000000000000002</mass>
+          <inertia>
+            <ixx>3.9199999999999997e-05</ixx>
+            <iyy>3.9199999999999997e-05</iyy>
+            <izz>3.9199999999999997e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='orange_visual'>
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/vibhu/ros2_ws/src/pick-place-robot/src/pick_place_description/meshes/waste/orange.glb</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='orange_collision'>
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.035000000000000003</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>3</mu><mu2>3</mu2></ode>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+<velocity_decay>
+          <linear>0.1</linear>
+          <angular>0.4</angular>
+        </velocity_decay>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='plastic_bottle'>
+      <static>false</static>
+      <pose>0.45922300219535828 0.18467210233211517 0.87999999528780293 6.1063541790920763e-18 7.2146538543972997e-19 -1.9237985003795065e-18</pose>
+      <link name='body'>
+        <inertial>
+          <mass>0.050000000000000003</mass>
+          <inertia>
+            <ixx>0.000122</ixx>
+            <iyy>0.000122</iyy>
+            <izz>3.1000000000000001e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='bottle_visual'>
+          <pose>0 0.041000000000000002 -0.088999999999999996 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/vibhu/ros2_ws/src/pick-place-robot/src/pick_place_description/meshes/waste/bottle.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='bottle_collision'>
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.035000000000000003</radius>
+              <length>0.16</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='egg'>
+      <static>false</static>
+      <pose>0.45922299999999999 0.41999999999999998 0.82499988257148682 0 0 0</pose>
+      <link name='body'>
+        <inertial>
+          <mass>0.059999999999999998</mass>
+          <inertia>
+            <ixx>1.5e-05</ixx>
+            <iyy>1.5e-05</iyy>
+            <izz>1.5e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='egg_visual'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/vibhu/ros2_ws/src/pick-place-robot/src/pick_place_description/meshes/waste/Egg_OBJ.obj</uri>
+              <scale>0.01 0.01 0.01</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='egg_collision'>
+          <geometry>
+            <sphere>
+              <radius>0.025000000000000001</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>3</mu>
+                <mu2>3</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+              </ode>
+            </contact>
+            <bounce/>
+          </surface>
+        </collision>
+<velocity_decay>
+          <linear>0.1</linear>
+          <angular>0.4</angular>
+        </velocity_decay>
+        <enable_wind>false</enable_wind>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='apple'>
+      <static>false</static>
+      <pose>0.61491203349053336 0.34970994602211031 0.83499999019999449 -0.39512715589386632 1.4452073372420704e-08 -2.8929228518668987e-09</pose>
+      <link name='body'>
+        <inertial>
+          <mass>0.14999999999999999</mass>
+          <inertia>
+            <ixx>7.3999999999999996e-05</ixx>
+            <iyy>7.3999999999999996e-05</iyy>
+            <izz>7.3999999999999996e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <visual name='apple_visual'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/vibhu/ros2_ws/src/pick-place-robot/src/pick_place_description/meshes/waste/apple.dae</uri>
+              <scale>0.049999999999999998 0.049999999999999998 0.049999999999999998</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='apple_collision'>
+          <geometry>
+            <sphere>
+              <radius>0.035000000000000003</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>3</mu>
+                <mu2>3</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>1000000</kp>
+                <kd>100</kd>
+              </ode>
+            </contact>
+            <bounce/>
+          </surface>
+        </collision>
+<velocity_decay>
+          <linear>0.1</linear>
+          <angular>0.4</angular>
+        </velocity_decay>
+        <enable_wind>false</enable_wind>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="banana">
+      <static>false</static>
+      <pose>0.72 0.18 0.83 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>0.12</mass><inertia><ixx>0.00008</ixx><iyy>0.0003</iyy><izz>0.0003</izz></inertia></inertial>
+        <visual name="banana_visual">
+          <geometry><mesh><uri>file:///home/vibhu/ros2_ws/src/pick-place-robot/src/pick_place_description/meshes/waste/banana_3d_scan.glb</uri><scale>0.0008 0.0008 0.0008</scale></mesh></geometry>
+        </visual>
+        <collision name="banana_collision">
+          <geometry><box><size>0.16 0.06 0.045</size></box></geometry>
+          <surface><friction><ode><mu>3</mu><mu2>3</mu2></ode></friction></surface>
+        </collision>
+        <velocity_decay><linear>0.1</linear><angular>0.4</angular></velocity_decay>
+      </link>
+    </model>
+    <light name='sun' type='directional'>
+      <pose>0 0 5 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.40000000000000002 0.20000000000000001 -1</direction>
+      <diffuse>0.899999976 0.899999976 0.899999976 1</diffuse>
+      <specular>0.300000012 0.300000012 0.300000012 1</specular>
+      <attenuation>
+        <range>10</range>
+        <linear>1</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='task_light' type='spot'>
+      <pose>0.45000000000000001 0 2.2000000000000002 3.1415926535897931 1.5707926536359933 3.1415926535897931</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>3</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.100000001 0.100000001 0.100000001 1</specular>
+      <attenuation>
+        <range>10</range>
+        <linear>1</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0.5</inner_angle>
+        <outer_angle>1</outer_angle>
+        <falloff>0.80000000000000004</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

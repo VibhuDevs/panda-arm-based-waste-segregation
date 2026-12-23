@@ -1,0 +1,28 @@
+vision_pick_place_task:
+  ros__parameters:
+    object_pose_topic: /perception/object_pose
+    waste_category_topic: /perception/waste_category
+    target_entity: plastic_bottle
+    target_object_id: picked_waste
+    detection_timeout: 20.0
+    batch_idle_timeout: 3.0
+    process_all_objects: true
+    max_detection_age: 1.0
+    arm_group: panda_arm
+    end_effector_link: panda_hand
+    planning_frame: world
+    open_width: 0.04
+    grasp_width: 0.034
+    grasp_offset: 0.105
+    pregrasp_clearance: 0.28
+    retreat_clearance: 0.30
+    dry_bin_x: 0.48
+    dry_bin_y: -0.40
+    dry_object_z: 0.95
+    wet_bin_x: 0.48
+    wet_bin_y: -0.10
+    wet_object_z: 0.89
+    velocity_scale: 0.25
+    acceleration_scale: 0.20
+    planning_time: 8.0
+    planning_attempts: 8

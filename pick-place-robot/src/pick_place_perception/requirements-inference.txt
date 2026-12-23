@@ -1,0 +1,6 @@
+# Versions from the model release's tested environment. Keep NumPy/OpenCV on
+# ABI-compatible builds for the ROS Jazzy cv_bridge binary (NumPy 1.x).
+ultralytics==8.3.146
+numpy==1.26.4
+opencv-python==4.11.0.86
+PyYAML==6.0.2

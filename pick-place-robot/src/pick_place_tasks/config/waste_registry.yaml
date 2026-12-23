@@ -1,0 +1,62 @@
+waste_objects:
+  - name: egg
+    gazebo_model: egg
+    yolo_class: egg_awss
+    category: dry
+    grasp_type: top
+    geometry: sphere
+    dimensions: [0.025] # collision radius in metres
+    bin: blue
+    enabled: true
+  - name: apple
+    gazebo_model: apple
+    yolo_class: apple_awss
+    category: wet
+    grasp_type: top
+    geometry: sphere
+    dimensions: [0.035]
+    bin: green
+    enabled: true
+  - name: orange
+    gazebo_model: orange
+    yolo_class: orange_awss
+    category: wet
+    grasp_type: top
+    geometry: sphere
+    dimensions: [0.035]
+    bin: green
+    enabled: true
+  - name: plastic_bottle
+    gazebo_model: plastic_bottle
+    yolo_class: bottle_awss
+    category: dry
+    grasp_type: side
+    geometry: cylinder
+    dimensions: [0.035, 0.16]
+    bin: blue
+    enabled: true
+
+  - name: banana
+    gazebo_model: banana
+    yolo_class: banana_awss
+    category: wet
+    grasp_type: top
+    geometry: box
+    dimensions: [0.16, 0.06, 0.045]
+    bin: green
+    enabled: true
+
+bins:
+  dry:
+    gazebo_model: drop_bin
+    color: blue
+    inside_offset: [0.0, 0.0, 0.12]
+  wet:
+    gazebo_model: drop_bin_2
+    color: green
+    inside_offset: [0.0, 0.0, 0.12]
+
+task:
+  process_all_objects: true
+  retry_failed_objects: true
+  max_retries: 3

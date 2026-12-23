@@ -1,8 +1,7 @@
-build/
-install/
-log/
-.vscode/
-__pycache__/
-*.pyc
-*.swp
-.env
+
+# Python virtual environments
+.venv/
+.venv-*/
+**/.venv/
+**/.venv-*/
+

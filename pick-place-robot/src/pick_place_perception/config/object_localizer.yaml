@@ -1,0 +1,27 @@
+object_localizer:
+  ros__parameters:
+    rgb_topic: /camera/image
+    depth_topic: /camera/depth_image
+    camera_info_topic: /camera/camera_info
+    target_frame: world
+    minimum_depth: 0.15
+    maximum_depth: 3.0
+    surface_to_center_offset: 0.03
+    pickup_x_min: 0.15
+    pickup_x_max: 0.85
+    pickup_y_min: 0.10
+    pickup_y_max: 0.60
+    minimum_object_dimension: 0.005
+    maximum_object_dimension: 0.60
+    smoothing_window: 7
+    confidence_threshold: 0.20
+    proposal_confidence_threshold: 0.001
+    simulation_object_match_radius: 0.12
+    simulation_object_map:
+      - "plastic_bottle|bottle_awss|0.459223|0.184672|dry"
+      - "egg|egg_awss|0.459223|0.420000|dry"
+      - "apple|apple_awss|0.614912|0.349710|wet"
+      - "orange|orange_awss|0.459223|0.283573|wet"
+      - "banana|banana_awss|0.720000|0.180000|wet"
+    image_size: 640
+    inference_device: cpu
